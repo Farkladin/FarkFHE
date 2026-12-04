@@ -1,0 +1,2 @@
+# Optional reference/benchmark tools; the C++ engine has no Python dependency.
+scipy>=1.11,<2
