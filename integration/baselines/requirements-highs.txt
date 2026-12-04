@@ -1,0 +1,8 @@
+# Runtime for the open-source backend. Gurobi is needed only in the separate
+# reference environment for differential tests, not to run Orbit+HiGHS.
+numpy==2.2.6
+networkx==3.1
+matplotlib==3.10.3
+more-itertools==8.10.0
+joblib==1.5.1
+scipy==1.17.1

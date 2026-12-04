@@ -1,0 +1,8 @@
+{
+  "schema": "farkfhe.c1.costs.v1",
+  "bootstrap_targets": [{"level": 2, "cost": 1}, {"level": 4, "cost": 10}],
+  "cost_metadata": {
+    "kind": "synthetic", "unit": "tick",
+    "description": "Regression prices; not measured backend latency."
+  }
+}

@@ -1,0 +1,9 @@
+# Python 3.13 compatibility versions; upstream pins numpy 1.25.2 and matplotlib
+# 3.8.1 (no supported wheels on this interpreter). Other direct pins unchanged.
+gurobipy==12.0.2
+numpy==2.2.6
+networkx==3.1
+matplotlib==3.10.3
+more-itertools==8.10.0
+joblib==1.5.1
+pytest==8.4.1

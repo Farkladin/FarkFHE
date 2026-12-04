@@ -1,0 +1,7 @@
+{
+  "schema": "farkfhe.c2.config.v1",
+  "parameters": {"level_max": 3, "scale_min": 1, "scale_max": 3,
+    "rescale_bits": 1, "bootstrap_scale": 1, "sink_scale_min": 1, "sink_scale_max": 1},
+  "bootstrap_targets": [], "rescale_cost": 2,
+  "cost_metadata": {"kind": "synthetic", "unit": "tick", "description": "C2 joint domain emission regression."}
+}

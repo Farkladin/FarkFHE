@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/google/heir.git",
+  "commit": "f47ecb0daf6c06f5f46ef77d41d6a724b31ebb2a",
+  "llvm_commit": "9d618fc0243103263ebf9bdcd08ef25e871d9c78",
+  "bazel_version": "8.4.0",
+  "bazelisk": {
+    "version": "v1.30.0",
+    "darwin_arm64_sha256": "555d2ff912ccd336d0060bdb5251ef2f62629c6f8fbadb59005a45d5625793ec"
+  }
+}

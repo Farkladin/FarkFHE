@@ -1,0 +1,20 @@
+ARG UBUNTU_IMAGE=public.ecr.aws/ubuntu/ubuntu:24.04
+FROM ${UBUNTU_IMAGE}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates git cmake ninja-build clang-18 llvm-18-dev \
+    libmlir-18-dev mlir-18-tools libomp-18-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 --branch v4.0.0 https://github.com/microsoft/SEAL.git /opt/seal \
+    && cmake -S /opt/seal -B /opt/seal-build -GNinja \
+       -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-18 -DCMAKE_CXX_COMPILER=clang++-18 \
+       -DSEAL_BUILD_DEPS=OFF -DSEAL_USE_MSGSL=OFF -DSEAL_USE_ZSTD=OFF -DSEAL_USE_ZLIB=OFF \
+    && cmake --build /opt/seal-build -j 4 \
+    && cmake --install /opt/seal-build
+COPY third_party/dacapo /opt/dacapo-src
+RUN cmake -S /opt/dacapo-src -B /opt/dacapo-build -GNinja \
+      -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-18 -DCMAKE_CXX_COMPILER=clang++-18 \
+      -DMLIR_DIR=/usr/lib/llvm-18/lib/cmake/mlir \
+      -DLLVM_DIR=/usr/lib/llvm-18/lib/cmake/llvm \
+    && cmake --build /opt/dacapo-build --target hecate-opt -j 4
+ENTRYPOINT ["/opt/dacapo-build/bin/hecate-opt"]

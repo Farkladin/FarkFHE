@@ -1,0 +1,12 @@
+{
+  "schema": "farkfhe.c2.config.v1",
+  "scale_unit_bits": 45,
+  "parameters": {
+    "level_max": 3, "scale_min": 1, "scale_max": 3,
+    "rescale_bits": 1, "bootstrap_scale": 1, "bootstrap_scale_max": 1,
+    "sink_scale_min": 1, "sink_scale_max": 1
+  },
+  "bootstrap_targets": [{"level": 3, "cost": 1000}],
+  "rescale_cost": 1,
+  "cost_metadata": {"kind": "synthetic", "unit": "tick", "description": "45-bit scale grid and bootstrap input cap regression."}
+}

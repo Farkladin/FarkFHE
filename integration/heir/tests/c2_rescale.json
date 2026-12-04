@@ -1,0 +1,11 @@
+{
+  "schema": "farkfhe.c2.config.v1",
+  "parameters": {
+    "level_max": 3, "scale_min": 4, "scale_max": 12,
+    "rescale_bits": 4, "bootstrap_scale": 4,
+    "sink_scale_min": 4, "sink_scale_max": 4
+  },
+  "bootstrap_targets": [{"level": 3, "cost": 20}],
+  "rescale_cost": 2,
+  "cost_metadata": {"kind": "synthetic", "unit": "tick", "description": "Abstract C2 rescale regression, not measured latency."}
+}
