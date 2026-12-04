@@ -1,0 +1,18 @@
+{
+  "schema": "farkfhe.c2.v1",
+  "parameters": {"level_max": 2, "scale_min": 1, "scale_max": 2, "rescale_bits": 1, "bootstrap_scale": 1, "sink_scale_min": 1, "sink_scale_max": 1},
+  "bootstrap_targets": [{"level": 2, "cost": 1}],
+  "rescale_cost": 1,
+  "cost_metadata": {"kind": "synthetic", "unit": "tick", "description": "Joint-management locked ejection regression, not profiled latency."},
+  "nodes": [
+    {"op": "source", "fresh_level": 2, "fresh_scale": 1},
+    {"op": "mul", "operands": [0, 0], "bootstrap_eligible": true},
+    {"op": "mul", "operands": [0, 0], "bootstrap_eligible": true},
+    {"op": "mul", "operands": [0, 0], "bootstrap_eligible": true},
+    {"op": "add", "operands": [1, 2]},
+    {"op": "add", "operands": [4, 3], "bootstrap_eligible": true},
+    {"op": "add", "operands": [4, 3], "bootstrap_eligible": true},
+    {"op": "mul", "operands": [5, 0]},
+    {"op": "mul", "operands": [6, 0]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "farkfhe.c2.v1",
+  "parameters": {
+    "level_max": 3, "scale_min": 4, "scale_max": 12,
+    "rescale_bits": 4, "bootstrap_scale": 4,
+    "sink_scale_min": 8, "sink_scale_max": 8
+  },
+  "bootstrap_targets": [{"level": 3, "cost": 20}],
+  "rescale_cost": 2,
+  "cost_metadata": {
+    "kind": "synthetic", "unit": "tick",
+    "description": "HEIR C2 adapter: redundant rescale/upscale at an explicit output identity. Regression originally cost 4 versus ILP optimum 2; paired cancellation now reaches 2. Not backend latency."
+  },
+  "nodes": [
+    {"op": "source", "fresh_level": 3, "fresh_scale": 8},
+    {"op": "mul", "operands": [0, 0], "bootstrap_eligible": true},
+    {"op": "identity", "operands": [1]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "farkfhe.c0.v1",
+  "parameters": {"reset_level": 1, "bootstrap_input_min": 0, "sink_output_min": 1},
+  "nodes": [
+    {"predecessors": [], "fresh_input_level": 1},
+    {"predecessors": [0], "consume": 1, "bootstrap_eligible": true}
+  ]
+}

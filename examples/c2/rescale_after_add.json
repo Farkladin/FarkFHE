@@ -1,0 +1,19 @@
+{
+  "schema": "farkfhe.c2.v1",
+  "parameters": {
+    "level_max": 3, "scale_min": 4, "scale_max": 12,
+    "rescale_bits": 4, "bootstrap_scale": 4,
+    "sink_scale_min": 4, "sink_scale_max": 4
+  },
+  "bootstrap_targets": [{"level": 3, "cost": 20}],
+  "rescale_cost": 2,
+  "cost_metadata": {
+    "kind": "synthetic", "unit": "tick",
+    "description": "Crafted abstract level/log-scale prices, not measured CKKS latency."
+  },
+  "nodes": [
+    {"op": "source", "fresh_level": 3, "fresh_scale": 8},
+    {"op": "source", "fresh_level": 3, "fresh_scale": 8},
+    {"op": "add", "operands": [0, 1]}
+  ]
+}

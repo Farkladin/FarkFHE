@@ -1,0 +1,20 @@
+{
+  "schema": "farkfhe.c1.v1",
+  "parameters": {"bootstrap_input_min": 0, "sink_output_min": 0},
+  "bootstrap_targets": [{"level": 1, "cost": 1}, {"level": 3, "cost": 10}],
+  "cost_metadata": {
+    "kind": "synthetic", "unit": "tick",
+    "description": "HEIR adapter random trial 25, seed 20261030. Regression originally cost 11 versus ILP optimum 4; cost repair now reaches 4. Not measured latency."
+  },
+  "nodes": [
+    {"predecessors": [], "fresh_input_level": 2},
+    {"predecessors": [0], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [0, 1], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [2], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [2, 3], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [1], "consume": 0, "bootstrap_eligible": true},
+    {"predecessors": [1, 2], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [4], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [7, 1], "consume": 1, "bootstrap_eligible": true}
+  ]
+}

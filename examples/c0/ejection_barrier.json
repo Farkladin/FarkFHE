@@ -1,0 +1,14 @@
+{
+  "schema": "farkfhe.c0.v1",
+  "parameters": {"reset_level": 2, "bootstrap_input_min": 0, "sink_output_min": 0},
+  "nodes": [
+    {"predecessors": [], "fresh_input_level": 2},
+    {"predecessors": [0], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [0], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [0], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [1, 2, 3], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [1, 2, 3], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [4], "consume": 1},
+    {"predecessors": [5], "consume": 1}
+  ]
+}

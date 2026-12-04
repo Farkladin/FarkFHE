@@ -1,0 +1,16 @@
+{
+  "schema": "farkfhe.c1.v1",
+  "parameters": {"bootstrap_input_min": 0, "sink_output_min": 0},
+  "cost_metadata": {
+    "kind": "synthetic", "unit": "tick",
+    "description": "Crafted regression prices, not profiled CKKS latency."
+  },
+  "bootstrap_targets": [{"level": 2, "cost": 1}, {"level": 4, "cost": 10}],
+  "nodes": [
+    {"predecessors": [], "fresh_input_level": 1},
+    {"predecessors": [0], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [1], "consume": 1, "bootstrap_eligible": true},
+    {"predecessors": [2], "consume": 1},
+    {"predecessors": [3], "consume": 1}
+  ]
+}
